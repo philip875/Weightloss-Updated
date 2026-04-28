@@ -1,0 +1,1373 @@
+/**
+ * Consultation Re-Order Styles
+ * Version: 2.0
+ */
+
+/* ========================================
+   PRODUCT CARDS
+   ======================================== */
+.product-card.selected {
+    border: 2px solid #53c0ca;
+    box-shadow: 0 0 10px rgba(83, 192, 202, 0.3);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.product-card.original-item {
+    border-left: 4px solid #53c0ca;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdff 100%);
+}
+
+.product-card.additional-item {
+    border-left: 4px solid #28a745;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fff8 100%);
+}
+
+.product-card.original-item:hover {
+    box-shadow: 0 5px 15px rgba(83, 192, 202, 0.2);
+}
+
+.product-card.additional-item:hover {
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.2);
+}
+
+.product-card-box {
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(83, 192, 202, 0.08);
+    padding: 15px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    border: 2px solid #e8f7f8;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(83, 192, 202, 0.2);
+    border-color: #53c0ca;
+}
+
+.product-card-box.original-item {
+    border: 2px solid #53c0ca;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdff 100%);
+}
+
+.product-card-box.additional-item {
+    border: 2px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.product-card-box.additional-item:hover {
+    border-color: #53c0ca;
+    box-shadow: 0 10px 30px rgba(83, 192, 202, 0.15);
+}
+
+.product-card-box.recommended-product {
+    border: 3px solid #28a745;
+    background: linear-gradient(135deg, #f0fff4 0%, #d4edda 100%);
+    box-shadow: 0 5px 20px rgba(40, 167, 69, 0.2);
+    animation: recommendedCardPulse 3s ease-in-out infinite;
+}
+
+.product-card-box.recommended-product:hover {
+    border-color: #20c997;
+    box-shadow: 0 12px 35px rgba(40, 167, 69, 0.3);
+}
+
+@keyframes recommendedCardPulse {
+    0%,
+    100% {
+        transform: translateY(0);
+        box-shadow: 0 5px 20px rgba(40, 167, 69, 0.2);
+    }
+    50% {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+    }
+}
+
+/* Product Badge */
+.product-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+}
+
+.badge-original {
+    background: linear-gradient(135deg, #53c0ca, #3a9ca5);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(83, 192, 202, 0.3);
+}
+
+.badge-recommended {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%,
+    100% {
+        box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 16px rgba(40, 167, 69, 0.5);
+    }
+}
+
+/* Product Image - Full box, no background */
+.product-image {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border-radius: 0;
+    overflow: hidden;
+    border: none;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 0;
+    border-radius: 8px;
+}
+
+.product-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    color: #53c0ca;
+}
+
+.product-placeholder i {
+    font-size: 3rem;
+}
+
+/* Product Info */
+.product-info {
+    flex-grow: 1;
+    margin-bottom: 10px;
+}
+
+.product-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    height: 2.8em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.product-price {
+    margin-bottom: 8px;
+}
+
+.current-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #53c0ca;
+}
+
+.original-price {
+    font-size: 0.9rem;
+    color: #6c757d;
+    text-decoration: line-through;
+    margin-left: 8px;
+}
+
+/* Stock badges removed */
+.product-stock {
+    display: none; /* Hide stock display */
+}
+
+.stock-badge {
+    display: none; /* Hide stock badges */
+}
+
+/* Product Controls */
+.product-controls {
+    margin-top: auto;
+}
+
+.form-check {
+    margin-bottom: 12px;
+}
+
+.form-check-input {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    border: 2px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.form-check-input:checked {
+    background-color: #53c0ca;
+    border-color: #53c0ca;
+}
+
+.form-check-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #495057;
+    cursor: pointer;
+}
+
+/* Quantity Controls */
+.quantity-controls {
+    margin-top: 12px;
+}
+
+.quantity-input-group {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #f0fdff 0%, #e8f7f8 100%);
+    border-radius: 10px;
+    padding: 3px;
+    border: 2px solid #d0f0f4;
+}
+
+.qty-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: #ffffff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #53c0ca;
+    font-size: 1rem;
+}
+
+.qty-btn:hover {
+    background: #53c0ca;
+    color: white;
+    transform: scale(1.05);
+}
+
+.qty-btn:active {
+    transform: scale(0.95);
+}
+
+.quantity-input {
+    width: 55px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-weight: 700;
+    color: #2d3748;
+    font-size: 1rem;
+}
+
+.quantity-input:focus {
+    outline: none;
+    background: #ffffff;
+    border-radius: 8px;
+}
+
+.product-unavailable {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.unavailable-badge {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.product-item {
+    transition: all 0.3s ease;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.product-item.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   FORM CONTROLS
+   ======================================== */
+.form-select:focus {
+    border-color: #53c0ca;
+    box-shadow: 0 0 0 0.2rem rgba(83, 192, 202, 0.25);
+}
+
+.form-control:focus {
+    border-color: #53c0ca;
+    box-shadow: 0 0 0 0.2rem rgba(83, 192, 202, 0.25);
+}
+
+.card.bg-light {
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.card.bg-light:hover {
+    border-color: #53c0ca;
+    box-shadow: 0 2px 8px rgba(83, 192, 202, 0.1);
+}
+
+/* ========================================
+   NAVIGATION TABS
+   ======================================== */
+.nav-tabs .nav-link {
+    border-radius: 10px 10px 0 0;
+    border: none;
+    background: #f8f9fa;
+    color: #6c757d;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link.active {
+    background: white;
+    color: #53c0ca;
+    border-bottom: 3px solid #53c0ca;
+}
+
+.nav-tabs .nav-link:hover:not(:disabled) {
+    background: #e9ecef;
+    color: #53c0ca;
+}
+
+.nav-tabs .nav-link:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   QUESTION CARDS
+   ======================================== */
+.question-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 1rem 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #53c0ca;
+    transition: all 0.3s ease;
+}
+
+.question-card.has-existing-answer {
+    border-left-color: #28a745;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fff8 100%);
+}
+
+.question-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.option-radio {
+    display: block;
+    width: 100%;
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    text-align: left;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 1rem;
+    position: relative;
+}
+
+.option-radio:hover {
+    background: rgba(83, 192, 202, 0.05);
+    border-color: #53c0ca;
+    transform: translateX(5px);
+}
+
+.option-radio.selected {
+    background: rgba(40, 167, 69, 0.1);
+    border-color: #28a745;
+    transform: translateX(5px);
+}
+
+.option-radio.selected .option-text {
+    font-weight: bold;
+    color: #28a745;
+}
+
+.option-radio input[type="radio"],
+.option-radio input[type="checkbox"] {
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+/* ========================================
+   FILE UPLOAD
+   ======================================== */
+.upload-area {
+    border: 2px dashed #dee2e6;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: #53c0ca;
+    background-color: rgba(83, 192, 202, 0.05);
+}
+
+.file-preview {
+    transition: all 0.3s ease;
+}
+
+.file-preview:hover {
+    transform: translateX(3px);
+}
+
+/* ========================================
+   HEALTH STATUS CARD
+   ======================================== */
+.health-status-card,
+.health-changes-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+}
+
+.health-status-header,
+.health-changes-header {
+    background: linear-gradient(135deg, #53c0ca 0%, #3a9ca5 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.health-status-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39 56.44c58-10.79 114.16-30.13 172-41.86 82.39-16.72 168.19-17.73 250.45-.39C823.78 31 906.67 72 985.66 92.83c70.05 18.48 146.53 26.09 214.34 3V0H0v27.35a600.21 600.21 0 00321.39 29.09z" fill="%23ffffff" fill-opacity="0.1"/></svg>')
+        no-repeat bottom;
+    background-size: cover;
+    opacity: 0.3;
+}
+
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.icon-wrapper i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.health-status-header h5,
+.health-changes-header h5 {
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin-bottom: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.health-status-body,
+.health-changes-body {
+    padding: 2rem;
+}
+
+.question-section {
+    margin-bottom: 1.5rem;
+}
+
+.question-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2d3748;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+.question-subtitle {
+    font-size: 0.9rem;
+    color: #718096;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.response-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.response-btn {
+    background: #f7fafc;
+    border: 3px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.25rem 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.response-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    border-color: #cbd5e0;
+}
+
+.response-btn.active {
+    border-color: #53c0ca;
+    background: linear-gradient(135deg, #53c0ca15 0%, #3a9ca515 100%);
+    box-shadow: 0 8px 24px rgba(83, 192, 202, 0.25);
+}
+
+.response-btn.response-no.active {
+    border-color: #48bb78;
+    background: linear-gradient(135deg, #48bb7815 0%, #38a16915 100%);
+}
+
+.response-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.response-btn.active .response-icon {
+    background: #53c0ca;
+    transform: scale(1.1);
+}
+
+.response-btn.response-no.active .response-icon {
+    background: #48bb78;
+}
+
+.response-icon i {
+    font-size: 1.25rem;
+    color: #4a5568;
+    transition: color 0.3s ease;
+}
+
+.response-btn.active .response-icon i {
+    color: white;
+}
+
+.response-content h6 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0 0 0.25rem 0;
+}
+
+.response-content p {
+    font-size: 0.85rem;
+    color: #718096;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.health-status-footer,
+.health-changes-footer {
+    background: #f7fafc;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+}
+
+.health-status-footer .btn,
+.health-changes-footer .btn {
+    min-width: 120px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.health-changes-textarea {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: all 0.3s ease;
+    line-height: 1.6;
+    font-family: inherit;
+}
+
+.health-changes-textarea:focus {
+    border-color: #53c0ca;
+    box-shadow: 0 0 0 4px rgba(83, 192, 202, 0.1);
+    outline: none;
+}
+
+.health-changes-textarea::placeholder {
+    color: #a0aec0;
+    font-style: italic;
+}
+
+.health-status-footer .btn-primary {
+    background: linear-gradient(135deg, #53c0ca 0%, #3a9ca5 100%);
+    border: none;
+    box-shadow: 0 4px 12px rgba(83, 192, 202, 0.3);
+}
+
+.health-status-footer .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(83, 192, 202, 0.4);
+}
+
+.health-status-footer .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.char-counter small {
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+/* ========================================
+   MEDICATION CONTINUATION CARD
+   ======================================== */
+.medication-continuation-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+}
+
+.medication-continuation-header {
+    background: linear-gradient(135deg, #53c0ca 0%, #3a9ca5 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.medication-continuation-header .icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.medication-continuation-header .icon-wrapper i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.medication-continuation-header h5 {
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin-bottom: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.medication-continuation-body {
+    padding: 2rem;
+}
+
+.medication-continuation-body .current-medication-display {
+    background: #f7fafc;
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+}
+
+.medication-continuation-body .current-medication-display h6 {
+    font-size: 1.1rem;
+    color: #53c0ca;
+}
+
+.medication-response-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.medication-response-btn {
+    background: #f7fafc;
+    border: 3px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.25rem 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.medication-response-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    border-color: #cbd5e0;
+}
+
+.medication-response-btn.active {
+    border-color: #53c0ca;
+    background: linear-gradient(135deg, #53c0ca15 0%, #3a9ca515 100%);
+    box-shadow: 0 8px 24px rgba(83, 192, 202, 0.25);
+}
+
+.medication-continuation-footer {
+    background: #f7fafc;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+}
+
+.medication-continuation-footer .btn {
+    min-width: 120px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   DOSE PROGRESSION
+   ======================================== */
+.dose-progression-guide {
+    background: #ffffff;
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 2px solid #e8f7f8;
+}
+
+.progression-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 200px;
+}
+
+.progression-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #e2e8f0;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.progression-step.completed {
+    background: #f8f9fa;
+    border-left-color: #6c757d;
+    opacity: 0.8;
+}
+
+.progression-step.current {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-left-color: #53c0ca;
+    border-left-width: 6px;
+    box-shadow: 0 6px 12px rgba(83, 192, 202, 0.3);
+    transform: scale(1.02);
+}
+
+.progression-step.next {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-left-color: #53c0ca;
+    border-left-width: 6px;
+    border: 2px solid #53c0ca;
+    box-shadow: 0 6px 12px rgba(83, 192, 202, 0.25);
+    transform: scale(1.02);
+}
+
+.step-number {
+    width: 28px;
+    height: 28px;
+    background: #e2e8f0;
+    color: #6c757d;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.progression-step.current .step-number,
+.progression-step.next .step-number {
+    background: #53c0ca;
+    color: white;
+    transform: scale(1.1);
+}
+
+.step-dose {
+    flex: 1;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.recommended-next-dose {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+/* ========================================
+   CONVERSION TABLE
+   ======================================== */
+.conversion-table-container {
+    background: #f8f8f8;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #c0c8cd;
+}
+
+.conversion-table-small {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.conversion-table-small thead {
+    background: #dce6eb;
+}
+
+.conversion-table-small thead th {
+    color: #1e325a;
+    font-weight: 600;
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+    border: 1px solid #c0c8cd;
+    font-size: 0.85rem;
+}
+
+.conversion-table-small tbody td {
+    color: #1e325a;
+    padding: 0.6rem 0.5rem;
+    border: 1px solid #c0c8cd;
+    background: #ffffff;
+    font-size: 0.85rem;
+}
+
+.conversion-table-small tbody tr:nth-child(even) td {
+    background: #f8f8f8;
+}
+
+.conversion-table-small tbody tr.table-success td {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    font-weight: 700;
+}
+
+.conversion-table-small .text-warning {
+    color: #ffcc00 !important;
+}
+
+/* ========================================
+   ALERTS
+   ======================================== */
+.alert-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+.alert-primary.border-primary {
+    background: linear-gradient(135deg, #f0fdff 0%, #e8f7f8 100%);
+    border-color: #53c0ca !important;
+    border-width: 2px;
+    border-left-width: 6px;
+    color: #2d3748;
+}
+
+.alert-primary.border-primary .alert-heading {
+    color: #53c0ca;
+}
+
+.alert-success.border-success {
+    background: linear-gradient(135deg, #f0fff4 0%, #d4edda 100%);
+    border-color: #28a745 !important;
+    border-width: 2px;
+    border-left-width: 6px;
+    color: #2d3748;
+}
+
+/* ========================================
+   STICKY & LAYOUT
+   ======================================== */
+.sticky-top {
+    position: sticky;
+}
+
+/* ========================================
+   DOSE TRACKING VISUALIZATIONS
+   ======================================== */
+
+/* Progression Tracker List */
+.progression-tracker-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.progression-row {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.progression-row.current-dose {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-left-color: #28a745;
+    border-left-width: 6px;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+    animation: pulseGreen 2s ease-in-out infinite;
+}
+
+.progression-row.next-dose {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+    border-left-color: #ffc107;
+    border-left-width: 6px;
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+    animation: pulseYellow 2s ease-in-out infinite;
+}
+
+.progression-row.previous-dose {
+    background: #f1f3f5;
+    border-left-color: #adb5bd;
+    opacity: 0.7;
+}
+
+.progression-row.future-dose {
+    background: #ffffff;
+    border-left-color: #dee2e6;
+}
+
+@keyframes pulseGreen {
+    0%,
+    100% {
+        box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+    }
+    50% {
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    }
+}
+
+@keyframes pulseYellow {
+    0%,
+    100% {
+        box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+    }
+    50% {
+        box-shadow: 0 6px 20px rgba(255, 193, 7, 0.5);
+    }
+}
+
+.progression-icon {
+    flex-shrink: 0;
+}
+
+.progression-info {
+    min-width: 0;
+}
+
+/* Current Medication Tracker */
+.current-med-tracker {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.current-med-row {
+    padding: 12px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.current-med-row.active {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-color: #28a745;
+    box-shadow: 0 3px 10px rgba(40, 167, 69, 0.2);
+}
+
+.current-med-row i {
+    font-size: 1.25rem;
+}
+
+/* Target Medication Tracker */
+.target-med-tracker {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.target-med-row {
+    padding: 12px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.target-med-row.recommended {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+    border-color: #ffc107;
+    box-shadow: 0 3px 10px rgba(255, 193, 7, 0.3);
+    animation: recommendedPulse 2s ease-in-out infinite;
+}
+
+@keyframes recommendedPulse {
+    0%,
+    100% {
+        box-shadow: 0 3px 10px rgba(255, 193, 7, 0.3);
+    }
+    50% {
+        box-shadow: 0 5px 15px rgba(255, 193, 7, 0.5);
+    }
+}
+
+.target-med-row i {
+    font-size: 1.25rem;
+}
+
+/* Recommended Box */
+.recommended-box {
+    animation: subtlePulse 3s ease-in-out infinite;
+}
+
+@keyframes subtlePulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+/* Guidance Box */
+.guidance-box .alert {
+    border-left-width: 4px;
+}
+
+/* Card Headers with Gradient */
+.card-header.bg-primary.bg-gradient {
+    background: linear-gradient(135deg, #53c0ca 0%, #3a9ca5 100%) !important;
+}
+
+.card-header.bg-info.bg-gradient {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%) !important;
+}
+
+/* ========================================
+   UPLOAD PROGRESS STYLES
+   ======================================== */
+.upload-progress-tracker {
+    width: 100%;
+    color: white;
+}
+
+.upload-progress-tracker .progress {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.upload-progress-tracker .progress-bar {
+    transition: width 0.3s ease;
+}
+
+.compression-progress-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.compression-progress-content {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    max-width: 400px;
+    animation: slideInScale 0.3s ease-out;
+}
+
+@keyframes slideInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.compression-progress-content h6 {
+    color: #2d3748;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.compression-progress-content .progress {
+    background-color: #e9ecef;
+    overflow: hidden;
+}
+
+.compression-progress-content .progress-bar {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+/* Products Grid - Tighter spacing */
+#products-container.row {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+    .row.mb-4 .col-md-4 {
+        margin-bottom: 1rem;
+    }
+
+    .card.bg-light .card-body {
+        padding: 0.75rem;
+    }
+
+    .product-card-box {
+        padding: 15px;
+    }
+
+    .product-image {
+        height: 160px;
+    }
+
+    .product-title {
+        font-size: 0.9rem;
+    }
+
+    .question-card {
+        padding: 1rem;
+    }
+
+    .option-radio {
+        padding: 0.75rem;
+    }
+
+    .health-status-header,
+    .health-changes-header {
+        padding: 2rem 1.5rem;
+    }
+
+    .health-status-body,
+    .health-changes-body {
+        padding: 2rem 1.5rem;
+    }
+
+    .response-buttons {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .response-btn {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .health-status-footer,
+    .health-changes-footer {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+
+    .health-status-footer .btn,
+    .health-changes-footer .btn {
+        width: 100%;
+    }
+
+    .medication-continuation-header {
+        padding: 2rem 1.5rem;
+    }
+
+    .medication-continuation-body {
+        padding: 2rem 1.5rem;
+    }
+
+    .medication-response-buttons {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .medication-response-btn {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .medication-continuation-footer {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+
+    .medication-continuation-footer .btn {
+        width: 100%;
+    }
+
+    .dose-progression-guide {
+        margin-top: 1rem;
+    }
+
+    .progression-step {
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .progression-step .step-number {
+        width: 24px;
+        height: 24px;
+        font-size: 0.7rem;
+    }
+
+    .progression-step .step-dose {
+        font-size: 0.9rem;
+    }
+
+    .conversion-table-container {
+        padding: 0.75rem;
+    }
+
+    .conversion-table-small {
+        font-size: 0.8rem;
+    }
+
+    .conversion-table-small thead th,
+    .conversion-table-small tbody td {
+        padding: 0.5rem 0.4rem;
+    }
+
+    /* Dose Tracking on Mobile */
+    .progression-row {
+        padding: 10px;
+    }
+
+    .progression-row .badge {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+    }
+
+    .current-med-row,
+    .target-med-row {
+        padding: 10px;
+    }
+
+    .recommended-box {
+        padding: 1rem !important;
+    }
+
+    .recommended-box h5 {
+        font-size: 1.1rem;
+    }
+
+    .dose-tracking-container {
+        margin-bottom: 1rem;
+    }
+}

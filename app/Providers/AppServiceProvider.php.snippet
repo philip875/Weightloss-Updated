@@ -1,0 +1,45 @@
+<?php
+
+/*
+ * app/Providers/AppServiceProvider.php — phase 4 addition
+ * ============================================================================
+ * Add ONE line to your existing AppServiceProvider::boot() method:
+ *
+ *   \App\Models\Prescription::observe(\App\Observers\PrescriptionObserver::class);
+ *
+ * This activates automatic reorder reminder spawning when a prescription is
+ * issued, and cancellation when it's superseded.
+ *
+ * If you already applied Phase 2 you already have:
+ *   \App\Models\RefundRequest::observe(\App\Observers\RefundRequestObserver::class);
+ *
+ * Phase 4 ALSO ships an updated RefundRequestObserver.php that recognises
+ * "Partial approval" refunds on top of the existing "Amendment" prefix —
+ * that's in the file list, not a snippet. It replaces the Phase 2 version.
+ *
+ * After the changes, boot() should contain (at minimum):
+ */
+
+namespace App\Providers;
+
+use App\Models\Prescription;
+use App\Models\RefundRequest;
+use App\Observers\PrescriptionObserver;
+use App\Observers\RefundRequestObserver;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void {}
+
+    public function boot(): void
+    {
+        // Phase 2
+        RefundRequest::observe(RefundRequestObserver::class);
+
+        // Phase 4 — auto-spawn / auto-cancel reorder reminders
+        Prescription::observe(PrescriptionObserver::class);
+
+        // ... any existing observer / macro / gate registrations ...
+    }
+}

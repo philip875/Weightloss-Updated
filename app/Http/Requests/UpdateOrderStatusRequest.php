@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class UpdateOrderStatusRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        // Authorizing through middleware and policies
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     */
+    public function rules(): array
+    {
+        return [
+            'status' => [
+                'required',
+                Rule::in(['pending','approved', 'processing', 'packed', 'shipped', 'delivered', 'cancelled', 'refunded','shipping_failed']),
+            ],
+            'comment' => 'nullable|string|max:500',
+        ];
+    }
+}
+

@@ -1,0 +1,98 @@
+<?php
+
+/*
+ * ============================================================================
+ * PATCH for app/Models/Order.php
+ * ============================================================================
+ *
+ * Your existing Order model is large and app-specific — we do NOT replace it.
+ * Add the items below by copy-paste into your existing class. All additive.
+ *
+ * ----- 1. Add these fields to the $fillable array ------------------------
+ *
+ *     protected $fillable = [
+ *         // ... keep everything you already have ...
+ *         'parent_order_id',
+ *         'is_repeat',
+ *         'repeat_number',
+ *         'ai_summary',
+ *         'ai_summary_generated_at',
+ *         'ai_summary_provider',
+ *         'ai_summary_model',
+ *         'ai_summary_tokens',
+ *     ];
+ *
+ * ----- 2. Add these casts ------------------------------------------------
+ *
+ *     protected $casts = [
+ *         // ... keep everything you already have ...
+ *         'is_repeat' => 'boolean',
+ *         'repeat_number' => 'integer',
+ *         'ai_summary_generated_at' => 'datetime',
+ *         'ai_summary_tokens' => 'integer',
+ *     ];
+ *
+ * ----- 3. Add these relationships + helper scopes ------------------------
+ *          anywhere in the class:
+ */
+
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+// --- Relationships ---
+
+/**
+ * The order this one was repeated from (if any).
+ */
+public function parentOrder(): BelongsTo
+{
+    return $this->belongsTo(self::class, 'parent_order_id');
+}
+
+/**
+ * All repeat orders spawned from this one (direct children).
+ */
+public function repeatOrders(): HasMany
+{
+    return $this->hasMany(self::class, 'parent_order_id')->orderBy('repeat_number');
+}
+
+/**
+ * All active (non-superseded) prescriptions against this order.
+ */
+public function prescriptions(): HasMany
+{
+    return $this->hasMany(\App\Models\Prescription::class);
+}
+
+public function activePrescription()
+{
+    return $this->hasOne(\App\Models\Prescription::class)
+        ->whereNull('superseded_by_id')
+        ->latestOfMany('issued_at');
+}
+
+// --- Scopes ---
+
+public function scopeRepeats($query)
+{
+    return $query->where('is_repeat', true);
+}
+
+public function scopeWithAiSummary($query)
+{
+    return $query->whereNotNull('ai_summary');
+}
+
+// --- Helpers ---
+
+public function hasActiveAiSummary(): bool
+{
+    return !empty($this->ai_summary);
+}
+
+public function prescriptionIsValid(): bool
+{
+    $rx = $this->activePrescription()->first();
+    return $rx && $rx->valid_until && now()->lte($rx->valid_until);
+}

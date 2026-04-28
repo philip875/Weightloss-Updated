@@ -1,0 +1,381 @@
+ 
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Calendar Styles */
+.calendar-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.month-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.month-title {
+    font-size: 24px;
+    font-weight: bold;
+}
+ 
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.weekday-header {
+    text-align: center;
+    font-weight: bold;
+    padding: 10px 0;
+    background-color: #e9ecef;
+    border-radius: 5px;
+}
+
+.date-card {
+    background-color: #e6f1ff;
+    border-radius: 8px;
+    padding: 10px;
+    min-height: 120px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.date-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.date-card.selected {
+    background-color: #cce5ff;
+    border: 2px solid #007bff;
+}
+
+.date-card.other-month {
+    color: #6c757d;
+}
+
+.date-number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.date-status {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.date-time {
+    margin-top: 5px;
+    text-align: center;
+    font-size: 14px;
+    padding: 5px 0;
+}
+
+.available {
+    color: #28a745;
+}
+
+.scheduled {
+    color: #dc3545;
+}
+
+.status-container {
+    margin-left: -10px;
+    margin-right: -10px;
+    margin-bottom: -10px;
+    width: calc(100% + 20px);
+    border-radius: 5px;
+    box-shadow: 0px 1px 4px 0px hsla(0, 0%, 0%, 0.25);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 8px 0;
+}
+
+.selected-date-display {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #cce5ff;
+    border-radius: 8px;
+    font-size: 18px;
+    text-align: center;
+    display: none;
+}
+
+/* Time Picker Styles */
+.time-picker-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1100;
+    display: none;
+}
+
+.time-picker-container {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    margin: 0 auto;
+}
+
+.time-picker-header {
+    font-size: 20px;
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+
+.mode-selector {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 5px;
+}
+
+.mode-label {
+    padding: 8px 15px;
+    cursor: pointer;
+    margin: 0 5px;
+    border-radius: 4px;
+    color: #6c757d;
+}
+
+.mode-label.active {
+    background-color: #4ecdc4;
+    color: white;
+}
+
+.time-display {
+    background-color: white;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.time-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 60px;
+}
+
+.time-value {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.time-separator {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0 5px;
+}
+
+.time-control {
+    background-color: #f8f9fa;
+    border: 1px solid #ced4da;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 18px;
+    user-select: none;
+}
+
+.time-control:hover {
+    background-color: #e9ecef;
+}
+
+.time-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.time-button-cancel {
+    background-color: #f8f9fa;
+    border: 1px solid #ced4da;
+    color: #6c757d;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    flex: 1;
+    margin-right: 10px;
+}
+
+.time-button-done {
+    background-color: #4ecdc4;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    flex: 2;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .calendar-grid {
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+    }
+
+    .date-card {
+        min-height: 80px;
+        padding: 5px;
+        margin-bottom: 5px;
+    }
+
+    .date-number {
+        font-size: 14px;
+    }
+
+    .date-status,
+    .date-time {
+        font-size: 12px;
+    }
+
+    .status-container {
+        padding: 5px 0;
+    }
+
+    .month-title {
+        font-size: 18px;
+    }
+
+    .nav-buttons button {
+        padding: 5px 10px;
+        font-size: 14px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 5% auto;
+    }
+
+
+
+    .time-picker-container {
+        width: 95%;
+        max-width: 350px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        margin: 10px;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(7, 1fr);
+        gap: 3px;
+    }
+
+    .weekday-header {
+        padding: 5px 0;
+        font-size: 12px;
+    }
+
+    .date-card {
+        min-height: 60px;
+    }
+
+    .date-status {
+        margin-top: 20px;
+        font-size: 10px;
+    }
+
+    .date-time {
+        font-size: 9px;
+    }
+
+    .modal-content {
+        width: 98%;
+        margin: 2% auto;
+    }
+
+    .modal-body {
+        padding: 10px;
+    }
+
+    .set-availability-btn {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    .set-availability-btn img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .time-picker-container {
+        width: 95%;
+        max-width: 320px;
+        padding: 10px;
+    }
+
+    .time-selector {
+        gap: 2px;
+    }
+
+    .time-value {
+        font-size: 24px;
+    }
+
+    .time-control {
+        width: 30px;
+        height: 30px;
+    }
+}

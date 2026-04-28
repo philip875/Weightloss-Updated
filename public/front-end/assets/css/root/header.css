@@ -1,0 +1,345 @@
+
+/* Header & Navigation */
+.site-header {
+    position: absolute;
+    width: 100%;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+#mian-header{
+    position: absolute;
+    width: 100%;
+    z-index: 1000;
+    padding: 1rem 0;
+
+}
+/* Logo Styling */
+.logo {
+    width: 50px;
+    height: 50px;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    margin-left: 40px;
+}
+
+/* Navbar Items */
+.navbar-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Nav Links */
+.nav-link {
+    margin: 0 1rem;
+    /* Reduced gap */
+    transition: 0.3s ease;
+    position: relative;
+    font-family: 'Albert Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 27px;
+    letter-spacing: 0%;
+    color: rgba(65, 65, 65, 1);
+
+
+}
+
+/* Active & Hover Effects */
+.nav-link.active::before,
+.nav-link:hover::before {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border: 2px solid rgba(83, 192, 202, 1)
+}
+
+/* Login Button */
+.login-btn {
+    border: 1px solid white;
+    padding: 0.5rem 2rem !important;
+    border-radius: 4px;
+    transition: 0.3s ease;
+    font-family: 'Albert Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 27px;
+    letter-spacing: 0%;
+    text-decoration: none;
+    box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.25);
+    margin-right: 40px;
+}
+
+.login-btn:hover {
+    background-color: white;
+    color: black !important;
+}
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+.hero-content {
+    color: white !important;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 1rem;
+    margin-left: 252px !important;
+}
+
+.hero-content h1 {
+    font-family: 'Albert Sans', sans-serif;
+    font-weight: 400;
+    font-size: 72px;
+color: white !important;
+    letter-spacing: 0%;
+
+}
+.hero-content p {
+    font-weight: 600;
+   font-size: 18px;
+   line-height: 27px;
+   letter-spacing: 0%;
+   text-align: center;
+   color: white !important;
+   }
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero-content {
+    color: white;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 1rem;
+
+    /* Initially hidden */
+    opacity: 0;
+    transform: translateX(100px);
+
+    /* Apply animation */
+    animation: slideInFromRight 1s ease-out forwards;
+    animation-delay: 800ms;
+}
+
+@keyframes buttonSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.consultation-btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    color: white;
+    border: 1px solid white;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-family: 'Albert Sans', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 27px;
+    letter-spacing: 0%;
+    margin-top: 20px;
+    /* Initially hidden */
+    opacity: 0;
+    transform: translateY(20px);
+
+    /* Apply animation */
+    animation: buttonSlideIn 1s ease-out forwards;
+    animation-delay: 800ms;
+}
+
+.consultation-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-decoration: none;
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.consultation-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-decoration: none;
+}
+
+#sticky-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-100%);
+    transition: transform 0.3s ease-in-out;
+}
+ 
+#sticky-header.show {
+    transform: translateY(0);
+}
+#sticky-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 80px;  
+    background: white; 
+    z-index: 1000;  
+}
+
+ #sticky-header.show {
+    transform: translateY(0);
+}
+
+ 
+
+ #sticky-header.show ~ .content-wrapper {
+    margin-top: 80px;  
+}
+
+/* Mobile header */
+/* Hide desktop header on small screens */
+@media (max-width: 991px) {
+    #mian-header
+     {
+        display: none;
+    }
+    .site-header{
+        display: none;
+    }
+    .hero-section{
+        height: 70vh;
+    }
+    #form-container{
+        width: 100% !important;
+    }
+    .hero-section{
+    height: 109vh;
+    }
+    .hero-content p{
+     font-size: 9px;
+    }
+    .hero-content h1{
+        font-size: 28px;
+    }
+}
+
+/* Mobile Header Styling */
+#mobile-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+/* Mobile Logo */
+#mobile-header .logo img {
+    height: 40px;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Full-Screen Mobile Menu */
+#mobile-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Show menu when active */
+#mobile-nav.active {
+    transform: translateY(0);
+}
+
+/* Mobile Menu Links */
+#mobile-nav ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+#mobile-nav ul li {
+    margin: 20px 0;
+}
+
+#mobile-nav ul li a {
+    color: white;
+    font-size: 22px;
+    text-decoration: none;
+}
+
+/* Login Button */
+#mobile-nav .login-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #21b6e4;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+ 
+}
+#menu-toggle{
+ position: absolute;
+  left: 80%;
+  top: 27%;
+  font-size: 30px;
+}
+
+.ancher{
+color: black !important;
+}

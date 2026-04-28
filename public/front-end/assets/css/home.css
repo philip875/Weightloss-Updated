@@ -1,0 +1,591 @@
+
+:root {
+    --primary-blue: #40E0D0;
+}
+
+body {
+    margin: 0;
+    font-family: Noto Serif;
+}
+
+ /* Header & Navigation */
+.site-header {
+    position: absolute;
+    width: 100%;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+/* Logo Styling */
+.logo {
+    width: 50px;
+    height: 50px;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Navbar Items */
+.navbar-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Nav Links */
+.nav-link {
+    color: white !important;
+    margin: 0 1rem; /* Reduced gap */
+     transition: 0.3s ease;
+    position: relative;
+    font-family: Poppins;
+font-weight: 500;
+font-size: 18px;
+line-height: 27px;
+letter-spacing: 0%;
+
+}
+
+/* Active & Hover Effects */
+.nav-link.active::before,
+.nav-link:hover::before {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border: 2px solid rgba(83, 192, 202, 1)
+}
+
+/* Login Button */
+.login-btn {
+    border: 1px solid white;
+    padding: 0.5rem 2rem !important;
+    border-radius: 4px;
+    transition: 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: white;
+    color: black !important;
+}
+
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.4), rgba(64, 224, 208, 0.4)),
+                url('header-image.PNG') center/cover;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    color: white;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+.hero-content h1 {
+    font-family: Noto Serif;
+    font-weight: 400;
+    font-size: 72px;
+    
+    letter-spacing: 0%;
+    
+}
+
+.hero-content p {
+ font-weight: 600;
+font-size: 18px;
+line-height: 27px;
+letter-spacing: 0%;
+text-align: center;
+
+}
+
+.consultation-btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    color: white;
+    border: 1px solid white;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s;
+
+    font-family: Poppins;
+font-weight: 500;
+font-size: 18px;
+line-height: 27px;
+letter-spacing: 0%;
+
+}
+
+.consultation-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-decoration: none;
+}
+ 
+ /* product css */
+ h2{
+ font-weight: 600;
+font-size: 42px;
+line-height: 57.2px;
+letter-spacing: 0%;
+text-align: center;
+color: rgba(30, 30, 30, 1);
+font-family: Noto Serif;
+ }
+ 
+ .card {
+    transition: transform 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.card:hover .card-footer {
+    display: block !important;
+}
+.card:hover .btn-more{
+    background-color: #2db8a3;
+    border: none;
+   width: 306px;
+   border: 2px;
+   height: 45px;
+   border-radius: 10px;
+}
+.car:hover .card-text{
+    margin-bottom: 10px;
+}
+.card-img-top {
+    width: 100%;
+    border-radius: 10px 10px 0 0;
+}
+.card-title {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+}
+.card-text {
+    text-align: left;
+
+}
+.text-primary {
+    color: rgba(106, 141, 255, 1);
+}
+.btn-info {
+     border: none;
+}
+.card-text:last-child {
+    margin-bottom: 23px;
+    padding-bottom: 10px;
+    margin-top: 10px;
+  }
+/* bmi css */
+
+ /* BMI Section */
+.bmi-section {
+    background: rgba(83, 192, 202, 1);
+    width: 100%;
+    padding: 20px;
+}
+
+/* Align Text to the Left */
+.bmi-heading,
+.bmi-description {
+    text-align: left;
+}
+
+/* Input Box Styling */
+.input-group {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+    width: 48%; /* Ensures both fields fit in one row */
+}
+
+/* Rounded Input Fields */
+.rounded-input {
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* Button Styling */
+.bmi-button {
+    background-color: #fff;
+    color: #333;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bmi-button:hover {
+    background-color: #ddd;
+}
+
+
+/* Text Styles */
+.bmi-heading {
+    font-family: 'Noto Serif', serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 43.58px;
+    letter-spacing: 0%;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.bmi-description {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+}
+
+.bmi-title {
+    color: #333;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* BMI Form Styles */
+.bmi-container {
+    max-width: 400px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+}
+
+.form-label {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: rgba(65, 65, 65, 1);
+}
+
+.bmi-button {
+    width: 100%;
+    background: rgba(83, 192, 202, 1);
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.bmi-button:hover {
+    background: rgba(63, 172, 182, 1);
+}
+
+.bmi-note {
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 18px;
+    color: rgba(65, 65, 65, 1);
+    margin-top: 10px;
+}
+
+/* Image Styling */
+.image-container {
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bmi-image {
+    max-width: 100%;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+ 
+ 
+ 
+/* Recent Articles Section */
+.recent-articles {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-family: Noto Serif;
+    font-weight: 600;
+    font-size: 42px;
+    line-height: 57.2px;
+    letter-spacing: 0%;
+    text-align: center;
+    padding: 10px;
+    
+}
+
+/* Article Card Styles */
+.article-card {
+    background: rgba(255, 255, 255, 1);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    text-align: left;
+    transition: transform 0.3s ease;
+    width: 406;
+    height: 352;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0px 1px 40px 4px rgba(0, 0, 0, 0.25);
+
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Image */
+.article-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Article Tag */
+.article-tag {
+ display: inline-block;
+ background: rgba(83, 192, 202, 0.9);
+ color: white;
+ font-size: 22px;
+ font-weight: bold;
+ padding: 11px 22px;
+ border-radius: 5px;
+text-align: center;
+ margin-top: 27px;
+ font-weight: 600;
+ position: relative;
+ top: -14px;
+ left: 16px;
+ float: right;
+}
+
+/* Title */
+.article-title {
+     font-weight: 600;
+    font-size: 22px;
+    line-height: 33px;
+    letter-spacing: 0%;
+    color: rgba(30, 30, 30, 1);
+ }
+
+/* Read More Link */
+.read-more {
+     color: rgba(83, 192, 202, 1);
+     font-family: Poppins;
+     font-weight: 600;
+     font-size: 18px;
+     line-height: 27px;
+     letter-spacing: 0%;
+     text-align: center;
+     
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+@media (max-width: 768px) {
+    /* Your mobile styles here */
+    body {
+      font-size: 14px;
+      background-color: #f0f0f0;
+    }
+    .article-card{
+        margin-bottom: 20px;
+    }
+    .image-container{
+        margin-top: 19px;
+
+    }
+    .subscription{
+        margin-left:-1px !important;
+    }
+    .footer-links ul, .footer-links h5, .footer-contact h5{
+        text-align: center;
+    }
+    .footer-links ul{
+        font-size: 16px !important;
+
+    }
+  }
+  
+/* Footer Section */
+.footer {
+     background: rgba(83, 192, 202, 1);
+    color: white;
+    padding: 50px 0;
+}
+
+.footer-logo {
+    max-width: 150px;
+    margin-bottom: 15px;
+}
+
+.footer-about p {
+    font-family: Poppins;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 27px;
+    letter-spacing: 0%;
+    
+
+}
+.footer-contact{
+    background: rgba(255, 255, 255, 1);
+    width: 344;
+height: 359;
+top: 1899px;
+left: 1096px;
+border-top-left-radius: 10px;
+border-bottom-left-radius: 10px;
+margin-top: 50px;
+}
+/* Links Styling */
+.footer-links h5, 
+.footer-contact h5 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 8px;
+}
+
+.footer-links ul li a {
+    color:white;
+    text-decoration: none;
+    font-size: 14px;
+ font-weight: 400;
+font-size: 18px;
+line-height: 27px;
+letter-spacing: 0%;
+
+}
+
+.footer-links ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Contact Info */
+.footer-contact p {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color:black;
+}
+
+.footer-contact a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Social Media Icons */
+.social-icons {
+    margin-top: 15px;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 18px;
+    color: black;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    color: #004b59;
+}
+/* subscription input field */
+.subscription {
+    margin-top: 20px; 
+    margin-bottom: 23px;
+    margin-left: -44px;
+}
+
+.subscription-label {
+    display: block;
+    font-size: 14px;
+    color: black; /* or white if you want it to match the background */
+    margin-bottom: 5px;
+}
+
+.subscription-box {
+    position: relative;
+     height: 50px;
+     background: rgba(83, 192, 202, 1);
+    border-radius: 25px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    transition: 0.3s ease;
+    border: 2px solid;
+}
+
+/* Envelope Icon */
+.subscription-icon {
+    color: #53c0ca; 
+    font-size: 18px;
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+
+/* Email Input */
+.subscription-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+    padding: 5px;
+    background: transparent;
+}
+
+/* Hover effect: move icon to the right */
+.subscription-box:hover .subscription-icon {
+    transform: translateX(200px); /* adjust the distance as needed */
+}
+.footer-bottom{
+  color: black;
+  text-align: center;
+  padding-top: 60px;
+}

@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+
+# Private / back-office — never index
+Disallow: /admin
+Disallow: /superadmin
+Disallow: /doctor
+Disallow: /dispensary
+Disallow: /customer
+Disallow: /login
+Disallow: /register
+Disallow: /password
+Disallow: /api/
+Disallow: /weight-loss/payment
+Disallow: /weight-loss/order-review
+Disallow: /weight-loss/verify
+Disallow: /weight-loss/video-verification
+
+# Allow marketing pages
+Allow: /weight-loss
+Allow: /weight-loss/mounjaro
+Allow: /weight-loss/wegovy
+Allow: /weight-loss/questionnaire
+Allow: /blood-tests
+Allow: /trt
+Allow: /hrt
+
+Sitemap: /sitemap.xml

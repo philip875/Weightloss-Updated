@@ -1,0 +1,46 @@
+<?php
+
+/*
+ * ============================================================================
+ * PATCH for app/Services/ConsultationService.php
+ * ============================================================================
+ *
+ * This is a SNIPPET — a one-line addition inside the existing
+ * processConsultationOrder() method, plus one import at the top.
+ *
+ * Your existing ConsultationService is large and works — this patch
+ * doesn't replace it. Apply the diff below by hand.
+ *
+ * ---------------------------------------------------------------------------
+ * 1.  ADD at the top of the file with the other `use` statements:
+ * ---------------------------------------------------------------------------
+ */
+
+use App\Jobs\GenerateConsultationSummaryJob;
+
+/*
+ * ---------------------------------------------------------------------------
+ * 2.  In processConsultationOrder(), just BEFORE the `DB::commit();` line,
+ *     add the single dispatch call:
+ * ---------------------------------------------------------------------------
+ *
+ *     // ... existing code ...
+ *     if ($order->status === 'pending') {
+ *         $this->notificationService->sendOrderCreatedNotifications($order);
+ *     }
+ *
+ *     // ★ Phase 3 — queue the AI summary so the prescriber has context
+ *     //    when they open the order. Delayed 2 s so it happens strictly
+ *     //    after commit, not inside the transaction. Silent no-op if
+ *     //    config('ai.enabled') is false.
+ *     GenerateConsultationSummaryJob::dispatch($order->id)
+ *         ->delay(now()->addSeconds(2));
+ *
+ *     DB::commit();
+ *     return $order;
+ *
+ * ---------------------------------------------------------------------------
+ * 3.  The job is queued — so this requires your queue worker to be running
+ *     (same worker as Phase 2). No new workers needed.
+ * ---------------------------------------------------------------------------
+ */

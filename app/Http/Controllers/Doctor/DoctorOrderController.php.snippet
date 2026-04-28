@@ -1,0 +1,60 @@
+<?php
+
+/*
+ * ============================================================================
+ * PATCH for app/Http/Controllers/Doctor/DoctorOrderController.php
+ * ============================================================================
+ *
+ * Your existing controller already handles approveOrder(), updateStatus()
+ * (for reject), and prescribeOrder(). Add the two items below — one import,
+ * one method.
+ *
+ * After applying, wire up `Route::post('/doctor/orders/{order}/partially-approve', ...)`
+ * per routes/doctor.additions.php in this patch.
+ *
+ * ----- 1. ADD to the use statements at top of DoctorOrderController -----
+ */
+
+use App\Http\Requests\Doctor\PartiallyApproveOrderRequest;
+use App\Services\PartialApprovalService;
+
+/*
+ * ----- 2. ADD this method anywhere in the class -------------------------
+ */
+
+/**
+ * Prescriber accepts only some of the items in the order and auto-refunds
+ * the rest. Typical when the patient over-ordered or added supplements the
+ * prescriber doesn't feel is appropriate.
+ */
+public function partiallyApprove(
+    PartiallyApproveOrderRequest $request,
+    int $orderId,
+    PartialApprovalService $service
+) {
+    $order = $this->orderRepository->getOrderById($orderId);
+    if (!$order) abort(404, 'Order not found.');
+    $this->authorizeDoctorForOrder($order);
+
+    if (!in_array($order->status, ['pending', 'awaiting_customer_info'], true)) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Partial approval is only available on pending orders.',
+        ], 422);
+    }
+
+    try {
+        $result = $service->partiallyApprove(
+            $order,
+            $request->input('approved_items', []),
+            $request->input('reason'),
+            $request->input('quantities', [])
+        );
+        return response()->json($result);
+    } catch (\Throwable $e) {
+        return response()->json([
+            'success' => false,
+            'message' => $e->getMessage(),
+        ], 422);
+    }
+}

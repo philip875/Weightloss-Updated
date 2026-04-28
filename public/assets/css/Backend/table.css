@@ -1,0 +1,176 @@
+/* Table Styling */
+.table-responsive {
+    overflow-x: auto;
+    white-space: nowrap;
+    border-top-left-radius: 10px !important;
+    border-top-right-radius: 10px !important;
+}
+
+/* Table Header */
+.table > thead {
+    background: rgba(233, 236, 239, 1) !important;
+    height: 50px;
+}
+
+.orderth {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+/* Data Table Search Field */
+.custom-search-container {
+    position: relative;
+    display: inline-block;
+    width: 250px;
+}
+
+.custom-search-input {
+    width: 100%;
+    padding: 8px 35px 8px 10px;
+    border: none;
+    border-bottom: 2px solid black;
+    border-radius: 0;
+    outline: none !important;
+    background-color: transparent;
+}
+
+.search-icon {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: black;
+    font-size: 16px;
+}
+
+.custom-search-input:focus,
+.custom-search-input:active {
+    border-bottom: 2px solid rgba(83, 192, 202, 1) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Data Table Sorting Icons */
+.th-goroup-icon {
+    position: absolute;
+    left: 90px;
+}
+
+/* Data Table Filtering */
+.filter-col {
+    background: rgba(233, 236, 239, 1) !important;
+    width: 472px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.filter-btn {
+    border-radius: 10px;
+    min-width: 80px;
+    height: 40px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.3s ease-in-out;
+    border: none !important;
+}
+
+.filter-btn.active {
+    font-weight: bold;
+    color: black;
+    background: white;
+    border: none !important;
+}
+
+/* Order Status Badges */
+.order-status-span {
+    height: 28px;
+    width: 163px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    padding-bottom: 30px;
+    display: inline-block;
+    border-radius: 5px;
+    border: 1px solid transparent;
+}
+/* 🔹 Common badge style */
+.status-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    display: inline-block;
+    font-size: 0.85rem;
+    border: 1px solid transparent;
+}
+
+/* 🟡 Pending */
+.status-pending {
+    background: rgba(255, 193, 7, 0.15);
+    color: rgba(255, 193, 7, 1);
+    border-color: rgba(255, 193, 7, 0.7);
+}
+
+/* 🟢 Approved */
+.status-approved {
+    background: rgba(76, 175, 80, 0.2);
+    color: rgba(34, 139, 34, 1);
+    border-color: rgba(34, 139, 34, 0.7);
+}
+
+/* 📦 Shipped */
+.status-shipped {
+    background: rgba(0, 123, 255, 0.15);
+    color: rgba(0, 123, 255, 1);
+    border-color: rgba(0, 123, 255, 0.7);
+}
+
+/* ✅ Delivered (Paid) */
+.status-paid,
+.status-delivered {
+    background: rgba(40, 167, 69, 0.15);
+    color: rgba(40, 167, 69, 1);
+    border-color: rgba(40, 167, 69, 0.7);
+}
+
+/* 🔴 Cancelled */
+.status-cancelled {
+    background: rgba(220, 53, 69, 0.15);
+    color: rgba(220, 53, 69, 1);
+    border-color: rgba(220, 53, 69, 0.7);
+}
+
+/* 🔴 Rejected */
+.status-rejected {
+    background: rgba(255, 99, 71, 0.15); /* Tomato red background */
+    color: rgba(220, 53, 69, 1); /* Strong Bootstrap red */
+    border-color: rgba(220, 53, 69, 0.7); /* Semi-red border */
+}
+
+/* ⚪ Unpaid */
+.status-unpaid {
+    background: rgba(108, 117, 125, 0.15);
+    color: rgba(108, 117, 125, 1);
+    border-color: rgba(108, 117, 125, 0.7);
+}
+
+/* 🔵 Refunded */
+.status-refunded {
+    background: rgba(23, 162, 184, 0.15);
+    color: rgba(23, 162, 184, 1);
+    border-color: rgba(23, 162, 184, 0.7);
+}

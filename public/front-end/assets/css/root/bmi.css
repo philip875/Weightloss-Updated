@@ -1,0 +1,137 @@
+ .bmi-section {
+    background: rgba(83, 192, 202, 1);
+    width: 100%;
+    padding: 20px;
+}
+
+/* Align Text to the Left */
+.bmi-heading,
+.bmi-description {
+    text-align: left;
+}
+
+/* Input Box Styling */
+.input-group {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+    width: 48%; /* Ensures both fields fit in one row */
+}
+
+/* Rounded Input Fields */
+.rounded-input {
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    width: 160px;
+}
+
+/* Button Styling */
+.bmi-button {
+    background-color: #fff;
+    color: #333;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bmi-button:hover {
+    background-color: #ddd;
+}
+
+
+/* Text Styles */
+.bmi-heading {
+    font-family: 'Noto Serif', serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 43.58px;
+    letter-spacing: 0%;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.bmi-description {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+}
+
+.bmi-title {
+    color: #333;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* BMI Form Styles */
+.bmi-container {
+    max-width: 400px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+}
+
+.form-label {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: rgba(65, 65, 65, 1);
+}
+
+.bmi-button {
+    width: 100%;
+    background: rgba(83, 192, 202, 1);
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.bmi-button:hover {
+    background: rgba(63, 172, 182, 1);
+}
+
+.bmi-note {
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 18px;
+    color: rgba(65, 65, 65, 1);
+    margin-top: 10px;
+}
+
+/* Image Styling */
+.image-container {
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bmi-image {
+    max-width: 100%;
+    padding: 20px;
+    border-radius: 10px;
+}
+.bmi-result {
+    font-size: 18px;
+    font-weight: bold;
+}

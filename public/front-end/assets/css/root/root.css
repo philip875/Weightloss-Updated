@@ -1,0 +1,10 @@
+
+:root {
+    --primary-blue: #40E0D0;
+}
+
+body {
+    margin-top: 18px;
+    font-family: Noto Serif;
+    background: rgba(255, 255, 255, 1) !important;
+}
